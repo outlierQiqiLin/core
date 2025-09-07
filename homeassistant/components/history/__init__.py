@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime as dt, timedelta
 from http import HTTPStatus
+import logging
 from typing import cast
 
 from aiohttp import web
@@ -23,6 +24,8 @@ from homeassistant.util import dt as dt_util
 from . import websocket_api
 from .const import DOMAIN
 from .helpers import entities_may_have_state_changes_after, has_states_before
+
+_LOGGER = logging.getLogger(__name__)
 
 CONF_ORDER = "use_include_order"
 
@@ -45,6 +48,7 @@ CONFIG_SCHEMA = vol.Schema(
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the history hooks."""
+    _LOGGER.info("This is my local test log!")
     hass.http.register_view(HistoryPeriodView())
     frontend.async_register_built_in_panel(hass, "history", "history", "hass:chart-box")
     websocket_api.async_setup(hass)
